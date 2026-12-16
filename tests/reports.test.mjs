@@ -108,7 +108,7 @@ const state = {
   ],
 };
 
-test('la selección controla las hojas y columnas, sin filtrar datos por la paginación visual', () => {
+await test('la selección controla las hojas y columnas, sin filtrar datos por la paginación visual', () => {
   const before = JSON.stringify(state);
   const selected = {
     ...DEFAULT_REPORT_OPTIONS,
@@ -139,7 +139,7 @@ test('la selección controla las hojas y columnas, sin filtrar datos por la pagi
   );
 });
 
-test('el informe del mentor conserva el alcance de su cuenta en todas las hojas', () => {
+await test('el informe del mentor conserva el alcance de su cuenta en todas las hojas', () => {
   const scoped = scopeState(state, 'Mentor', 'm1');
   const sheets = buildReportSheets(scoped, DEFAULT_REPORT_OPTIONS);
   assert.doesNotMatch(JSON.stringify(sheets), /Otra mentora|Otro participante/);
@@ -160,7 +160,7 @@ test('el informe del mentor conserva el alcance de su cuenta en todas las hojas'
   );
 });
 
-test('el XLSX conserva el modelo de la vista previa, logo, fechas, filtros y formato de impresión', async () => {
+await test('el XLSX conserva el modelo de la vista previa, logo, fechas, filtros y formato de impresión', async () => {
   const sheets = buildReportSheets(state, DEFAULT_REPORT_OPTIONS);
   const source = new ExcelJS.Workbook();
   const logo = `data:image/png;base64,${(await readFile(new URL('../public/logoinacap.png', import.meta.url))).toString('base64')}`;
@@ -227,7 +227,7 @@ test('el XLSX conserva el modelo de la vista previa, logo, fechas, filtros y for
   );
 });
 
-test('el archivo vacío es válido y los textos que parecen fórmulas siguen siendo texto', async () => {
+await test('el archivo vacío es válido y los textos que parecen fórmulas siguen siendo texto', async () => {
   const selected = {
     ...DEFAULT_REPORT_OPTIONS,
     summary: false,

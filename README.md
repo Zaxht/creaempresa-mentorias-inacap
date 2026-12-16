@@ -25,6 +25,12 @@ El entorno académico contiene perfiles y emprendimientos ficticios con correos 
 
 React, TypeScript y Vite para la interfaz; Supabase Auth, PostgreSQL y Storage para autenticación, datos y archivos; Netlify para alojamiento y GitHub Actions para despliegue automático.
 
+## Demostración local sin servicios externos
+
+Con Node.js 24, ejecuta `npm ci` y luego `npm run demo:local`. Abre la dirección local que aparece en la terminal. El proceso imprime tres correos ficticios y una contraseña temporal. Usa solo datos de ejemplo. Al terminar con Ctrl+C, se descartan los cambios, las cuentas y los adjuntos.
+
+Se ejecutan la misma interfaz y las dos migraciones PostgreSQL en PGlite. El servidor de prueba sustituye las operaciones externas de Auth y Storage en memoria. Solo escucha en el equipo local y no se incluye en la aplicación de Netlify. Este modo sirve para reproducir el flujo y las pruebas, no para guardar información del programa.
+
 ## Desarrollo local
 
 Requisitos: Node.js 24 y npm.

@@ -20,7 +20,7 @@ function mentorship(id, status = 'En proceso', sessions = []) {
 const state = (...mentorships) => ({ mentors: [], mentees: [], mentorships });
 const session = (date, status = 'Agendada') => ({ date, status });
 
-test('prioriza las fechas vencidas y no duplica mentorías con varios motivos', () => {
+await test('prioriza las fechas vencidas y no duplica mentorías con varios motivos', () => {
   const input = state(
     mentorship('1', 'En proceso', [
       session('2026-11-19'),
@@ -49,7 +49,7 @@ test('prioriza las fechas vencidas y no duplica mentorías con varios motivos', 
   assert.deepEqual(input, before);
 });
 
-test('la agenda incluye hoy y fechas por confirmar, ordenadas, sin fechas de casos cerrados o suspendidos', () => {
+await test('la agenda incluye hoy y fechas por confirmar, ordenadas, sin fechas de casos cerrados o suspendidos', () => {
   const result = getDashboard(
     state(
       mentorship('1', 'En proceso', [
@@ -88,7 +88,7 @@ test('la agenda incluye hoy y fechas por confirmar, ordenadas, sin fechas de cas
   );
 });
 
-test('distingue cerrar seis sesiones realizadas de coordinar una próxima fecha', () => {
+await test('distingue cerrar seis sesiones realizadas de coordinar una próxima fecha', () => {
   const completed = Array.from({ length: 6 }, () =>
     session('2026-11-10', 'Realizada'),
   );
@@ -118,7 +118,7 @@ test('distingue cerrar seis sesiones realizadas de coordinar una próxima fecha'
   assert.equal(result.hours, 4.5);
 });
 
-test('agrupa por semanas desde el lunes cruzando el año y no cuenta fechas futuras ni inválidas', () => {
+await test('agrupa por semanas desde el lunes cruzando el año y no cuenta fechas futuras ni inválidas', () => {
   const result = getDashboard(
     state(
       mentorship('1', 'Terminada', [
@@ -154,7 +154,7 @@ test('agrupa por semanas desde el lunes cruzando el año y no cuenta fechas futu
   assert.throws(() => getDashboard(state(), 'bad'), /fecha/);
 });
 
-test('el avance excluye No corresponde y un programa vacío nunca produce porcentajes inválidos', () => {
+await test('el avance excluye No corresponde y un programa vacío nunca produce porcentajes inválidos', () => {
   const completed = Array.from({ length: 6 }, () =>
     session('2026-11-18', 'Realizada'),
   );

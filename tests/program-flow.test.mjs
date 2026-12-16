@@ -37,7 +37,7 @@ async function workbook(sheets, filename) {
 
 // Exercise both migrations in an isolated PostgreSQL engine. Auth identities and
 // Storage metadata are fixtures. No network calls or production writes.
-test('Seguimiento de una mentoría desde el alta hasta el Excel', async (t) => {
+await test('Seguimiento de una mentoría desde el alta hasta el Excel', async (t) => {
   const db = new PGlite();
   t.after(() => db.close());
   await db.exec(`create role anon; create role authenticated; create schema auth; create schema storage;

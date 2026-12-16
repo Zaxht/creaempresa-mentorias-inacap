@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
 import { createPerson } from '../supabase/functions/create-person/index.ts';
 
-test('cuentas: solo admin, vínculo atómico, duplicados y contraseña propia', async () => {
+await test('cuentas: solo admin, vínculo atómico, duplicados y contraseña propia', async () => {
   const db = new PGlite();
   const uid = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
   try {
@@ -169,7 +169,7 @@ test('cuentas: solo admin, vínculo atómico, duplicados y contraseña propia', 
   }
 });
 
-test('endpoint: nunca llama Auth Admin si el rol o los datos no son válidos', async () => {
+await test('endpoint: nunca llama Auth Admin si el rol o los datos no son válidos', async () => {
   const env = {
     url: 'https://project.supabase.co',
     anonKey: 'public',

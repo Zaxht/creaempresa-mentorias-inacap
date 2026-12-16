@@ -100,15 +100,15 @@ export function CreateRecordDialog({
             className="record-dialog-fields grid min-w-0 gap-4 p-6"
           >
             {children}
-            {error && (
-              <p
-                role="alert"
-                className="rounded-lg bg-red-50 p-3 text-sm text-red-800"
-              >
-                {error}
-              </p>
-            )}
-            <div className="dialog-actions sticky bottom-0 -mx-6 -mb-6 mt-2 flex justify-end gap-3 border-t px-6 py-4">
+            <div className="dialog-actions sticky bottom-0 -mx-6 -mb-6 mt-2 flex flex-wrap justify-end gap-3 border-t px-6 py-4">
+              {error && (
+                <p
+                  role="alert"
+                  className="basis-full rounded-lg bg-red-50 p-3 text-sm text-red-800"
+                >
+                  {error}
+                </p>
+              )}
               <Button
                 type="button"
                 variant="outline"

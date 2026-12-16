@@ -161,6 +161,10 @@ export function MentoriasAccess({
                       email: email.trim(),
                       password,
                     });
+                  if (authError?.name === 'AuthRetryableFetchError')
+                    throw new Error(
+                      'No pudimos conectar con el servicio de acceso. Comprueba tu conexión y vuelve a intentarlo en unos minutos.',
+                    );
                   if (authError)
                     throw new Error(
                       'No se pudo iniciar sesión. Revisa tus datos o espera antes de reintentar.',

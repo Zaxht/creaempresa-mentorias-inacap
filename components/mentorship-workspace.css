@@ -649,6 +649,10 @@
   flex-shrink: 0;
 }
 .journey-error {
+  flex-shrink: 0;
+  max-height: 24svh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
   color: #a32437;
   font-size: 12px;
   line-height: 1.6;

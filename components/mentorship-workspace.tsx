@@ -500,6 +500,8 @@ function MentorshipEditor({
   const [busy, setBusy] = useState(false);
   const [validating, setValidating] = useState(false);
   const [error, setError] = useState('');
+  const missingSummary =
+    'Escribe los acuerdos antes de marcar la sesión como realizada.';
   const [files, setFiles] = useState<{ photo?: File; document?: File }>({});
   const [preview, setPreview] = useState('');
   useEffect(
@@ -582,9 +584,7 @@ function MentorshipEditor({
             if (!canEdit || busy || validating) return;
             setError('');
             if (session?.status === 'Realizada' && !session.summary.trim()) {
-              setError(
-                'Escribe los acuerdos antes de marcar la sesión como realizada.',
-              );
+              setError(missingSummary);
               return;
             }
             if (session && session.status !== 'Pendiente' && !session.date) {
@@ -659,10 +659,17 @@ function MentorshipEditor({
                     <Textarea
                       maxLength={2000}
                       required={session.status === 'Realizada'}
+                      onInvalid={(event) => {
+                        event.preventDefault();
+                        setError(missingSummary);
+                        event.currentTarget.focus();
+                      }}
                       value={session.summary}
-                      onChange={(e) =>
-                        patchSession({ summary: e.target.value })
-                      }
+                      onChange={(e) => {
+                        if (e.target.value.trim() && error === missingSummary)
+                          setError('');
+                        patchSession({ summary: e.target.value });
+                      }}
                       placeholder="¿Qué se trabajó y qué harán antes del próximo encuentro?"
                     />
                   </Field>
@@ -903,12 +910,12 @@ function MentorshipEditor({
                 </details>
               </>
             )}
-            {error && (
-              <p role="alert" className="journey-error">
-                {error}
-              </p>
-            )}
           </fieldset>
+          {error && (
+            <p role="alert" className="journey-error">
+              {error}
+            </p>
+          )}
           <div className="journey-editor-actions">
             <Button
               type="button"

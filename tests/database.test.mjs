@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
 
-test('PostgreSQL: migración, RLS, rutinas, concurrencia y transacciones', async (t) => {
+await test('PostgreSQL: migración, RLS, rutinas, concurrencia y transacciones', async (t) => {
   const db = new PGlite();
   try {
     await db.exec(`create role anon; create role authenticated;

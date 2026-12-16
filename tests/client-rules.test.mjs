@@ -6,7 +6,7 @@ import {
   programDate,
 } from '../lib/mentorias/access.ts';
 
-test('la fecha del programa conserva el día de Chile cuando UTC ya cambió', () => {
+await test('la fecha del programa conserva el día de Chile cuando UTC ya cambió', () => {
   assert.equal(programDate(new Date('2026-11-19T02:30:00Z')), '2026-11-18');
   assert.equal(programDate(new Date('2026-11-19T04:00:00Z')), '2026-11-19');
 });
@@ -16,7 +16,7 @@ import {
   acknowledgedPerson,
 } from '../lib/mentorias/changes.ts';
 
-test('guardar un perfil modifica solo esa persona y conserva el resto del programa', () => {
+await test('guardar un perfil modifica solo esa persona y conserva el resto del programa', () => {
   const original = {
     mentors: [
       { id: 'mentor', version: 2, name: 'Mentor', expertise: [] },
@@ -61,7 +61,7 @@ test('guardar un perfil modifica solo esa persona y conserva el resto del progra
   );
 });
 
-test('quitar la foto del perfil persiste null y no la URL temporal', () => {
+await test('quitar la foto del perfil persiste null y no la URL temporal', () => {
   const original = {
     mentors: [
       {
@@ -86,7 +86,7 @@ test('quitar la foto del perfil persiste null y no la URL temporal', () => {
   ]);
 });
 
-test('la exportación de mentor excluye las personas y mentorías ajenas', () => {
+await test('la exportación de mentor excluye las personas y mentorías ajenas', () => {
   const state = {
     mentors: [{ id: 'a' }, { id: 'b' }],
     mentees: [{ id: 'x' }, { id: 'y' }],
@@ -104,7 +104,7 @@ test('la exportación de mentor excluye las personas y mentorías ajenas', () =>
     0,
   );
 });
-test('no persiste URLs firmadas ni versiones manipuladas como campos de usuario', () => {
+await test('no persiste URLs firmadas ni versiones manipuladas como campos de usuario', () => {
   const original = {
     mentors: [
       {
@@ -127,7 +127,7 @@ test('no persiste URLs firmadas ni versiones manipuladas como campos de usuario'
     { entity: 'mentors', id: 'a', version: 2, patch: { name: 'Nuevo' } },
   ]);
 });
-test('valida contenido, MIME y tamaño de evidencias', async () => {
+await test('valida contenido, MIME y tamaño de evidencias', async () => {
   await validateFile(
     new File(['%PDF-1.7 prueba'], 'test.pdf', { type: 'application/pdf' }),
     'document',
@@ -162,7 +162,7 @@ import {
   mentorshipSaveState,
   acknowledgedMentorship,
 } from '../lib/mentorias/changes.ts';
-test('el guardado de una mentoría está aislado y conserva las versiones confirmadas', () => {
+await test('el guardado de una mentoría está aislado y conserva las versiones confirmadas', () => {
   const record = {
     id: 'm1',
     version: 2,
