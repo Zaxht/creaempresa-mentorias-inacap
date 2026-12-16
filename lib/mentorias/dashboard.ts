@@ -5,6 +5,8 @@ import type {
   SessionRecord,
 } from './domain';
 
+import { getSessionProgress } from './metrics.ts';
+
 const DAY = 86_400_000;
 export type AttentionKind =
   | 'overdue'
@@ -160,14 +162,8 @@ export function getDashboard(state: AppState, today: string) {
       a.session.number - b.session.number,
   );
 
-  const included = state.mentorships.filter(
-    (m) => m.status !== 'No corresponde',
-  );
-  const sessions = included.flatMap((m) => m.sessions);
-  const completedSessions = sessions.filter(
-    (s) => s.status === 'Realizada',
-  ).length;
-  const plannedSessions = included.length * 6;
+  const { sessions, completedSessions, plannedSessions, excluded } =
+    getSessionProgress(state.mentorships);
   const weekDay = new Date(todayNumber * DAY).getUTCDay();
   const monday = todayNumber - ((weekDay + 6) % 7);
   const weeks = Array.from({ length: 6 }, (_, index) => {
@@ -199,7 +195,7 @@ export function getDashboard(state: AppState, today: string) {
     sessionProgress: plannedSessions
       ? Math.round((completedSessions / plannedSessions) * 100)
       : 0,
-    excluded: state.mentorships.length - included.length,
+    excluded,
     attention,
     upcoming,
     weeks,

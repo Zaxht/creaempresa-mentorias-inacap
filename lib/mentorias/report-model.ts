@@ -115,7 +115,9 @@ export function buildReportSheets(
     sheets.push({
       key: 'summary',
       name: 'Resumen',
-      subtitle: 'El programa, de un vistazo',
+      subtitle: metrics.excluded
+        ? 'Sesiones realizadas sin contar «No corresponde»'
+        : 'El programa, de un vistazo',
       tables: [
         {
           title: 'Indicadores generales',

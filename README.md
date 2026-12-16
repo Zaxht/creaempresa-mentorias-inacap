@@ -80,6 +80,14 @@ Cada push a `main` ejecuta las comprobaciones y publica en Netlify si todas apru
 
 `netlify.toml` define el comando de compilación, la carpeta publicada, las redirecciones y las cabeceras. `/api/config` expone únicamente la URL y la clave pública de Supabase.
 
+### Prueba integrada del programa
+
+Con Node.js 24 y las dependencias instaladas mediante `npm ci`, ejecuta `node --test tests/program-flow.test.mjs`. Se aplican las dos migraciones en una base temporal de PGlite. Las identidades y los metadatos de archivos se simulan. Esta prueba funciona sin una cuenta externa y no escribe en Supabase.
+
+El recorrido comprueba cuentas, asignaciones, sesiones, adjuntos, permisos y el contenido del Excel. El panel y el resumen cuentan las sesiones realizadas sin incluir las mentorías marcadas «No corresponde». La hoja de sesiones conserva el historial completo que puede consultar cada rol.
+
+Si quieres conservar los dos Excel de prueba, define `TEST_REPORT_DIR` con la ruta de una carpeta vacía existente antes de ejecutar el comando.
+
 ## Limitaciones actuales
 
 - Las sesiones se mantienen en memoria; recargar la página requiere iniciar sesión nuevamente. No se implementan sesión única ni límites de duración o inactividad del servidor.

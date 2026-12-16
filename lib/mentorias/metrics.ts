@@ -1,6 +1,19 @@
 import type { AppState, Mentorship } from './domain';
 
+// El avance del programa excluye «No corresponde». El historial se conserva.
+export function getSessionProgress(mentorships: Mentorship[]) {
+  const included = mentorships.filter((m) => m.status !== 'No corresponde');
+  const sessions = included.flatMap((m) => m.sessions);
+  return {
+    sessions,
+    completedSessions: sessions.filter((s) => s.status === 'Realizada').length,
+    plannedSessions: included.length * 6,
+    excluded: mentorships.length - included.length,
+  };
+}
+
 export function getMetrics(state: AppState) {
+  const { completedSessions, excluded } = getSessionProgress(state.mentorships);
   const sessions = state.mentorships.flatMap(
     (mentorship) => mentorship.sessions,
   );
@@ -22,9 +35,8 @@ export function getMetrics(state: AppState) {
       (sum, mentorship) => sum + mentorship.hours,
       0,
     ),
-    completedSessions: sessions.filter(
-      (session) => session.status === 'Realizada',
-    ).length,
+    completedSessions,
+    excluded,
     evidenceCount: sessions.reduce(
       (sum, session) =>
         sum + (session.photo ? 1 : 0) + (session.document ? 1 : 0),
