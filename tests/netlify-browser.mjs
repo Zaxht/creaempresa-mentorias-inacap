@@ -5,6 +5,14 @@ import { chromium } from 'playwright-core';
 
 const site = 'https://creaempresa-mentorias-inacap.netlify.app/';
 const expected = await readFile('netlify-dist/index.html', 'utf8');
+// Netlify puede añadir su insignia y comentarios al HTML de producción.
+const assets = (html) =>
+  [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+\.(?:js|css))"/g)]
+    .map((match) => match[1])
+    .sort((left, right) => left.localeCompare(right));
+const version = assets(expected);
+assert.ok(version.some((asset) => asset.endsWith('.js')));
+assert.ok(version.some((asset) => asset.endsWith('.css')));
 const browser = await chromium.launch({ channel: 'chrome' });
 try {
   const context = await browser.newContext();
@@ -12,9 +20,9 @@ try {
   const login = page.getByRole('button', { name: 'Ingresar', exact: true });
   const first = await page.goto(site, { waitUntil: 'domcontentloaded' });
   assert.equal(first.status(), 200);
-  assert.equal(
-    await first.text(),
-    expected,
+  assert.deepEqual(
+    assets(await first.text()),
+    version,
     'Netlify sirve una versión distinta',
   );
   await login.waitFor({ state: 'visible' });
@@ -38,7 +46,7 @@ try {
   await context.setOffline(true);
   const second = await page.reload({ waitUntil: 'domcontentloaded' });
   assert.ok(second.fromServiceWorker());
-  assert.equal(await second.text(), expected);
+  assert.deepEqual(assets(await second.text()), version);
   await login.waitFor({ state: 'visible' });
   console.log(
     'La interfaz volvió a abrir sin red. La caché solo contiene recursos públicos.',
