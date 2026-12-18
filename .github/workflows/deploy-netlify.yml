@@ -34,3 +34,5 @@ jobs:
         run: npx --yes netlify-cli@27.20.0 deploy --prod --no-build --dir=netlify-dist --site=06296a1c-3001-49fd-b5ac-ff6eeef3d0e8
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      - name: Comprobar el acceso en Chrome y simular un corte de red
+        run: node tests/netlify-browser.mjs

@@ -2,6 +2,8 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/postcss';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 
 const workspace = fileURLToPath(new URL('.', import.meta.url));
 
@@ -26,7 +28,41 @@ export default defineConfig(({ mode, command }) => {
   });
   const publicConfig: Plugin = {
     name: 'mentorias-public-config',
-    generateBundle() {
+    enforce: 'post',
+    generateBundle(_, bundle) {
+      // La lista incluye el módulo de Excel, aunque se cargue bajo demanda.
+      const paths = [
+        '/index.html',
+        '/logoinacap.png',
+        '/fonts/manrope-latin.woff2',
+        ...Object.keys(bundle)
+          .filter((name) => /^assets\/.*\.(js|css)$/.test(name))
+          .sort()
+          .map((name) => '/' + name),
+      ];
+      const worker = readFileSync(
+        new URL('./netlify/availability.js', import.meta.url),
+        'utf8',
+      );
+      const version = createHash('sha256')
+        .update(worker)
+        .update(config)
+        .update(JSON.stringify(paths))
+        .update(readFileSync(new URL('./netlify/index.html', import.meta.url)))
+        .update(
+          readFileSync(new URL('./public/logoinacap.png', import.meta.url)),
+        )
+        .update(
+          readFileSync(
+            new URL('./public/fonts/manrope-latin.woff2', import.meta.url),
+          ),
+        )
+        .digest('hex');
+      this.emitFile({
+        type: 'asset',
+        fileName: 'mentorias-sw.js',
+        source: `const release = ${JSON.stringify({ version, paths, config })};\n${worker}`,
+      });
       this.emitFile({
         type: 'asset',
         fileName: 'api/config.json',
